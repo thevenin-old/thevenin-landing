@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: "https://thevenin.io/services",
   },
   openGraph: {
-    title: "Services | Thevenin",
+    title: "Services - Thevenin",
     description:
       "Deploy Thevenin in your cloud, get DevOps/Operations support, and prepare for ISO 27001 & SOC 2.",
     url: "https://thevenin.io/services",
@@ -26,37 +26,37 @@ export default function ServicesPage() {
   const offerings = [
     {
       icon: Cloud,
-      title: "Customer Cloud Deployment (Data Sovereignty)",
+      title: "Infrastructure Tailoring",
       description:
-        "We can deploy Thevenin in your own cloud or on‑prem so you keep full control of your data, networking, and security boundaries.",
+        "We deploy directly into your own cloud and integrate with your corporate systems and network controls.",
       bullets: [
-        "Private deployment in your AWS/GCP/Azure or on‑prem",
-        "Enterprise setup: networking, identity, and segmentation",
-        "Operational handover and enablement for your team",
+        "Deploy in AWS, Google Cloud, Azure, or on‑prem",
+        "Integrations with LDAP, SCM, DNS, VPN, and SSO",
+        "Data sovereignty and security boundaries by design",
       ],
       gradient: "from-primary/10 via-transparent to-transparent",
     },
     {
       icon: Wrench,
-      title: "DevOps & Operations (Product Optional)",
+      title: "DevSecOps On‑boarding and Training",
       description:
-        "Prefer to keep your current stack? We provide DevOps/SRE-style services to reduce risk and improve reliability without requiring Thevenin installation.",
+        "We create DevSecOps golden paths and onboard your teams to align with ISO 27001 and SOC 2 development directives.",
       bullets: [
-        "Kubernetes & cloud operations, upgrades, and incident response",
-        "Observability, alerting, runbooks, and on-call readiness",
-        "Security hardening and delivery pipelines (DevSecOps)",
+        "Golden paths, standards, and reusable templates",
+        "Team enablement and secure delivery workflows",
+        "Audit‑ready practices embedded in daily work",
       ],
       gradient: "from-primary/10 via-transparent to-transparent",
     },
     {
       icon: ShieldCheck,
-      title: "Compliance Readiness (ISO 27001 / SOC 2)",
+      title: "Thevenin: Your Org’s Internal Platform",
       description:
-        "We help you build the controls, evidence, and processes to become audit-ready, pragmatically and with clear ownership.",
+        "We deliver an internal development platform tailored to your organization, automating operations and enabling developers to be autonomous without risks.",
       bullets: [
-        "Gap assessment and prioritized implementation roadmap",
-        "Policies, procedures, and evidence collection workflow",
-        "Support through internal audit, readiness, and remediation",
+        "Standardized self‑service deployments",
+        "Automated controls for secure supply chain",
+        "Enterprise governance with developer speed",
       ],
       gradient: "from-primary/10 via-transparent to-transparent",
     },
@@ -67,18 +67,17 @@ export default function ServicesPage() {
       <Navbar />
 
       {/* Hero */}
-      <SectionWrapper background="gradient" className="pt-28">
+      <SectionWrapper background="gradient" className="pt-20 md:pt-24">
         <SectionHeader
           badge="Professional Services"
           badgeIcon={Workflow}
           title={
             <>
-              Services that help you{" "}
-              <span className="text-primary">operate</span> and{" "}
-              <span className="text-primary">stay compliant</span>
+              Building your <span className="text-primary">golden path</span>{" "}
+              to production
             </>
           }
-          description="Thevenin is a product-first PaaS, and we also deliver expert services for customer-cloud deployments, ongoing operations, and compliance programs."
+          description="A comprehensive transformation designed to give your organization total ownership of the software supply chain."
         />
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -88,8 +87,8 @@ export default function ServicesPage() {
             className="w-full sm:w-auto"
             asChild
           >
-            <a href="/contact">
-              Talk to us
+            <a href="https://calendar.app.google/TXVBHXEF53mZ7YZB7" target="_blank" rel="noopener noreferrer">
+              Book a consultation
               <PremiumIcon
                 icon={ArrowRight}
                 size="sm"
@@ -101,7 +100,7 @@ export default function ServicesPage() {
       </SectionWrapper>
 
       {/* Offerings */}
-      <SectionWrapper background="default">
+      <SectionWrapper background="default" className="pb-10 md:pt-6 md:pb-12">
         <div className="grid gap-6 lg:grid-cols-3">
           {offerings.map((o) => (
             <div
@@ -142,20 +141,20 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        <div className="mt-12 text-center text-muted-foreground">
+        <div className="mt-6 text-center text-muted-foreground">
           <p className="text-base md:text-lg">
             Not sure what you need? Tell us your goals and constraints, we’ll
             recommend the shortest path.
           </p>
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button
-              variant="cta"
+              variant="ctaSecondary"
               size="xl"
               className="w-full sm:w-auto"
               asChild
             >
               <a href="/contact">
-                Contact Sales
+                Get a tailored recommendation
                 <PremiumIcon
                   icon={ArrowRight}
                   size="sm"

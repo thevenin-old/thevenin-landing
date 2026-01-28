@@ -29,7 +29,6 @@ export function Navbar() {
     { href: '/', label: 'Home' },
     { href: '/about', label: 'About' },
     { href: '/benefits', label: 'Benefits' },
-    { href: '/pricing', label: 'Pricing' },
     { href: '/services', label: 'Services' },
     // { href: '/faq', label: 'FAQ' },
     { href: '/contact', label: 'Contact' },

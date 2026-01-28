@@ -69,9 +69,12 @@ export function FeaturesOverviewSection() {
         title="Features"
         description={
           <>
-            Thevenin offers simplicity to empower your applications deployment and management without compromising security.
+            We provide a safe golden path for your development teams.
             <span className="block mt-2 text-base">
-              Easily deploy containerized (Docker) applications. Attach volumes, variables, files if needed.
+              By centralizing deployments on Thevenin, you automatically harden your software supply chain and drastically reduce your attack surface.
+            </span>
+            <span className="block mt-2 text-base">
+              Our platform ensures every release is compliant by design, aligning instantly with ISO 27001 and SOC 2 infrastructure mandates.
             </span>
           </>
         }

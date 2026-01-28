@@ -5,6 +5,13 @@ import Image from 'next/image'
 import { useState } from 'react'
 import { SectionHeader } from './section-header'
 import { SectionWrapper } from './section-wrapper'
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel'
 
 export function TargetAudienceSection() {
   const [_, setHoveredAudience] = useState<number | null>(null)
@@ -31,6 +38,16 @@ export function TargetAudienceSection() {
   ]
 
   const regulations = [
+    {
+      name: 'ISO 27001',
+      logo: '/regulations/iso-logo.png',
+      description: 'Information Security Management'
+    },
+    {
+      name: 'SOC 2',
+      logo: '/regulations/soc2-logo.png',
+      description: 'Trust Services Criteria'
+    },
     {
       name: 'DORA',
       logo: '/regulations/dora.png',
@@ -122,44 +139,55 @@ export function TargetAudienceSection() {
             Compliance Ready
           </div>
           <p className="mx-auto max-w-3xl text-base md:text-lg text-muted-foreground">
-            Thevenin is ideal if you need to comply with any of these European Regulations or guidelines:
+            Thevenin is designed to comply with ISO 27001 and SOC 2 and it's also ideal if you need to comply with any of these European Regulations or guidelines:
           </p>
         </div>
 
-        {/* Regulations Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
-          {regulations.map((regulation, index) => (
-            <div
-              key={regulation.name}
-              className="group relative overflow-hidden rounded-xl border border-border/50 bg-card/80 backdrop-blur-sm p-4 md:p-6 text-center transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1 flex flex-col items-center justify-between min-h-40"
-              style={{ animationDelay: `${index * 50}ms` }}
-            >
-              {/* Logo/Icon */}
-              <div className="mb-3 md:mb-4 flex items-center justify-center h-12 w-12 md:h-16 md:w-16 opacity-80 group-hover:scale-110 transition-transform duration-300">
-                <Image
-                  src={regulation.logo}
-                  alt={regulation.name}
-                  width={64}
-                  height={64}
-                  className="object-contain w-full h-full"
-                />
-              </div>
-              
-              {/* Name */}
-              <h4 className="mb-2 text-xs md:text-sm font-bold leading-tight text-center px-1">
-                {regulation.name}
-              </h4>
-              
-              {/* Description */}
-              <p className="text-[10px] md:text-xs text-muted-foreground leading-snug text-center px-1">
-                {regulation.description}
-              </p>
+        {/* Regulations Carousel */}
+        <Carousel
+          opts={{ align: 'start', loop: false }}
+          className="relative px-10"
+        >
+          <CarouselContent className="items-stretch">
+            {regulations.map((regulation, index) => (
+              <CarouselItem
+                key={regulation.name}
+                className="basis-1/2 sm:basis-1/3 md:basis-1/3 lg:basis-1/6 flex"
+              >
+                <div
+                  className="group relative w-full max-w-[180px] mx-auto overflow-hidden rounded-xl border border-border/50 bg-card/80 backdrop-blur-sm p-4 md:p-6 text-center transition-all duration-300 hover:border-primary hover:ring-1 hover:ring-primary hover:shadow-lg hover:shadow-primary/20 flex flex-col items-center justify-between h-full min-h-40"
+                  style={{ animationDelay: `${index * 50}ms` }}
+                >
+                  {/* Logo/Icon */}
+                  <div className="mb-3 md:mb-4 flex items-center justify-center h-12 w-12 md:h-16 md:w-16 opacity-80 group-hover:scale-110 transition-transform duration-300">
+                    <Image
+                      src={regulation.logo}
+                      alt={regulation.name}
+                      width={64}
+                      height={64}
+                      className="object-contain w-full h-full"
+                    />
+                  </div>
+                  
+                  {/* Name */}
+                  <h4 className="mb-2 text-xs md:text-sm font-bold leading-tight text-center px-1">
+                    {regulation.name}
+                  </h4>
+                  
+                  {/* Description */}
+                  <p className="text-[10px] md:text-xs text-muted-foreground leading-snug text-center px-1">
+                    {regulation.description}
+                  </p>
 
-              {/* Hover effect */}
-              <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            </div>
-          ))}
-        </div>
+                  {/* Hover effect */}
+                  <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="left-0 bg-background/80 border-border/60" />
+          <CarouselNext className="right-0 bg-background/80 border-border/60" />
+        </Carousel>
 
         {/* Bottom note */}
         <div className="mt-12 md:mt-16 text-center">

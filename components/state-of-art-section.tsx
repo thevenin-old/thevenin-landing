@@ -39,10 +39,10 @@ export function StateOfArtSection() {
         <SectionHeader
           title={
             <span className="bg-linear-to-r from-primary via-primary/80 to-primary bg-clip-text text-transparent">
-              Powered by the State of the Art
+              Built for Scale. Designed for Safety.
             </span>
           }
-          description="Built on industry-leading open-source technologies that power the world's most demanding infrastructure"
+          description="Leveraging battle-tested technologies to deliver secure, enterprise-grade infrastructure at scale."
         />
       </motion.div>
 

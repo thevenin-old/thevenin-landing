@@ -11,6 +11,9 @@ Allow: /
 # Disallow API routes from indexing
 Disallow: /api/
 
+# Hide pricing page from indexing
+Disallow: /pricing
+
 # Allow specific crawlers
 User-agent: Googlebot
 Allow: /

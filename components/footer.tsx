@@ -31,7 +31,6 @@ export function Footer() {
           <div>
             <h2 className="mb-4 font-semibold text-base">Product</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/pricing" className="hover:text-foreground">Pricing</Link></li>
               <li><Link href="/benefits" className="hover:text-foreground">Benefits</Link></li>
               {/* <li><Link href="/faq" className="hover:text-foreground">FAQ</Link></li> */}
             </ul>
@@ -68,8 +67,39 @@ export function Footer() {
         <div className="mt-12 border-t border-border/40 pt-8 text-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Thevenin. All rights reserved.</p>
           <p className="mt-4 text-xs">
+            Thevenin Cloud S.L, a company registered in Spain under NIF: B24960155 and with Registered Address at Calle Cedrón 11, Málaga, Málaga, 29003, Spain.
+          </p>
+          <p className="mt-2 text-xs">
             Thevenin OÜ, a company registered in Estonia under Registration Number: EE102770885 and with Registered Address at Harju maakond, Tallinn, Põhja-Tallinna linnaosa, Tööstuse tn 75-71, 10416, Estonia.
           </p>
+          
+          {/* INCIBE Certification */}
+          <div className="mt-6 flex items-center justify-center gap-2">
+            <a
+              href="https://www.incibe.es/empresas-y-profesionales/catalogo-de-ciberseguridad"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-6"
+              aria-label="INCIBE - Catálogo de Empresas y Soluciones de Ciberseguridad"
+            >
+              <Image
+                src="/regulations/incibe-registration.png"
+                alt="INCIBE - Empresa Registrada en el Catálogo de Ciberseguridad"
+                width={240}
+                height={240}
+                className="h-40 w-auto"
+                loading="lazy"
+              />
+              <Image
+                src="/regulations/incibe-logo.png"
+                alt="INCIBE - Instituto Nacional de Ciberseguridad"
+                width={300}
+                height={90}
+                className="h-40 w-auto"
+                loading="lazy"
+              />
+            </a>
+          </div>
         </div>
       </div>
     </footer>
