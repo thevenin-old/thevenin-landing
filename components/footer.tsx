@@ -31,6 +31,7 @@ export function Footer() {
           <div>
             <h2 className="mb-4 font-semibold text-base">Product</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><Link href="/services" className="hover:text-foreground">Services</Link></li>
               <li><Link href="/benefits" className="hover:text-foreground">Benefits</Link></li>
               {/* <li><Link href="/faq" className="hover:text-foreground">FAQ</Link></li> */}
             </ul>
@@ -39,8 +40,7 @@ export function Footer() {
           <div>
             <h2 className="mb-4 font-semibold text-base">Resources</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="https://docs.thevenin.io" className="hover:text-foreground">Documentation</a></li>
-              <li><a href="https://docs.thevenin.io" className="hover:text-foreground">API Reference</a></li>
+              <li><Link href="/blog" className="hover:text-foreground">Blog</Link></li>
               <li><a href="https://apps.thevenin.io/support" className="hover:text-foreground">Support</a></li>
             </ul>
           </div>
@@ -49,7 +49,6 @@ export function Footer() {
             <h2 className="mb-4 font-semibold text-base">Company</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link href="/about" className="hover:text-foreground">About</Link></li>
-              <li><a href="https://docs.thevenin.io/blog" className="hover:text-foreground">Blog</a></li>
               <li><Link href="/contact" className="hover:text-foreground">Contact</Link></li>
             </ul>
           </div>

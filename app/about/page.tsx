@@ -147,7 +147,7 @@ export default function AboutPage() {
                       />
                     </div>
                   ) : (
-                    <div className="aspect-square flex items-center justify-center bg-gradient-to-br from-primary/20 to-primary/5">
+                    <div className="aspect-square flex items-center justify-center bg-linear-to-br from-primary/20 to-primary/5">
                       <div className="text-6xl font-bold text-primary/40">
                         {member.name.split(' ').map(n => n[0]).join('')}
                       </div>
