@@ -56,6 +56,21 @@ export default function AboutPage() {
     },
   ]
 
+  const specialMembers = [
+    {
+      name: 'Sebastian Gonzalez',
+      role: 'CFO & Accountant',
+      description: 'Certified Public Accountant managing financial operations, contract administration, and HR processes',
+      credentials: [
+        'Financial strategy and planning',
+        'Contract management and legal documentation',
+        'Human resources administration and compliance',
+        'Accounting and financial reporting'
+      ],
+      linkedin: 'https://www.linkedin.com/in/sebastian-gonzalez-49b996285/',
+    },
+  ]
+
   const advisors = [
     {
       name: 'Keith Camilleri',
@@ -123,15 +138,36 @@ export default function AboutPage() {
                   key={member.name}
                   className="group relative overflow-hidden rounded-lg border border-border/40 bg-muted/20 transition-all hover:border-border/60"
                 >
-                  <div className="aspect-square overflow-hidden bg-black">
-                    <img
-                      src={member.image || "/placeholder.svg"}
-                      alt={member.name}
-                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
+                  {member.image ? (
+                    <div className="aspect-square overflow-hidden bg-black">
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  ) : (
+                    <div className="aspect-square flex items-center justify-center bg-gradient-to-br from-primary/20 to-primary/5">
+                      <div className="text-6xl font-bold text-primary/40">
+                        {member.name.split(' ').map(n => n[0]).join('')}
+                      </div>
+                    </div>
+                  )}
                   <div className="p-6">
-                    <h3 className="font-heading text-xl font-bold">{member.name}</h3>
+                    <div className="flex items-start justify-between">
+                      <h3 className="font-heading text-xl font-bold">{member.name}</h3>
+                      {member.linkedin && (
+                        <a
+                          href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex h-8 w-8 items-center justify-center rounded-md border border-border/40 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                          aria-label="LinkedIn"
+                        >
+                          <Linkedin className="h-4 w-4" />
+                        </a>
+                      )}
+                    </div>
                     <p className="mt-1 text-sm text-primary font-medium">{member.role}</p>
                     <p className="mt-3 text-sm text-muted-foreground">{member.description}</p>
                     <ul className="mt-3 space-y-1">
@@ -141,17 +177,6 @@ export default function AboutPage() {
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-4 flex gap-3">
-                      <a
-                        href={member.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex h-9 w-9 items-center justify-center rounded-md border border-border/40 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-                        aria-label="LinkedIn"
-                      >
-                        <Linkedin className="h-4 w-4" />
-                      </a>
-                    </div>
                   </div>
                 </div>
               ))}
@@ -160,46 +185,48 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Advisors Section */}
-      <section className="py-20 border-t border-border/40 bg-muted/20">
+      {/* Special Members Section */}
+      <section className="py-20 bg-muted/20">
         <div className="container mx-auto px-6">
           <div className="mx-auto max-w-6xl">
             <div className="mb-16 text-center">
-              <h2 className="font-heading text-4xl font-bold">Our Advisors</h2>
+              <h2 className="font-heading text-4xl font-bold">Special Members</h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                Guidance from industry leaders
+                Key contributors to Thevenin&apos;s success
               </p>
             </div>
 
-            <div className="grid gap-8 md:grid-cols-2 lg:gap-12">
-              {advisors.map((advisor) => (
+            <div className="grid gap-8 md:grid-cols-3">
+              {specialMembers.map((member) => (
                 <div
-                  key={advisor.name}
-                  className="group rounded-lg border border-border/40 bg-background p-8 transition-all hover:border-border/60"
+                  key={member.name}
+                  className="group relative overflow-hidden rounded-lg border border-border/40 bg-card transition-all hover:border-border/60"
                 >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h3 className="font-heading text-2xl font-bold">{advisor.name}</h3>
-                      <p className="mt-2 text-base text-primary font-medium">{advisor.role}</p>
+                  <div className="p-6">
+                    <div className="flex items-start justify-between">
+                      <h3 className="font-heading text-xl font-bold">{member.name}</h3>
+                      {member.linkedin && (
+                        <a
+                          href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex h-8 w-8 items-center justify-center rounded-md border border-border/40 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                          aria-label="LinkedIn"
+                        >
+                          <Linkedin className="h-4 w-4" />
+                        </a>
+                      )}
                     </div>
-                    <a
-                      href={advisor.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex h-10 w-10 items-center justify-center rounded-md border border-border/40 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-                      aria-label="LinkedIn"
-                    >
-                      <Linkedin className="h-5 w-5" />
-                    </a>
+                    <p className="mt-1 text-sm text-primary font-medium">{member.role}</p>
+                    <p className="mt-3 text-sm text-muted-foreground">{member.description}</p>
+                    <ul className="mt-3 space-y-1">
+                      {member.credentials.map((credential, index) => (
+                        <li key={index} className="text-xs text-muted-foreground">
+                          • {credential}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <p className="mt-4 text-sm text-muted-foreground">{advisor.description}</p>
-                  <ul className="mt-4 space-y-2">
-                    {advisor.credentials.map((credential, index) => (
-                      <li key={index} className="text-sm text-muted-foreground">
-                        • {credential}
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               ))}
             </div>

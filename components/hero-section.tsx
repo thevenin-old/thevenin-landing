@@ -50,8 +50,8 @@ export function HeroSection() {
               className="w-full sm:w-auto"
               asChild
             >
-              <a href="https://apps.thevenin.io/login">
-                Try Thevenin Demo
+              <a href="/contact">
+                Contact Sales
                 <PremiumIcon
                   icon={ArrowRight}
                   size="sm"

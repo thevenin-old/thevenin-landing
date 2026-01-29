@@ -31,22 +31,14 @@ export function FinalCTA() {
             className="w-full sm:w-auto"
             asChild
           >
-            <a href="https://apps.thevenin.io/signup">
-              Try Thevenin Demo
+            <a href="/contact">
+              Contact Sales
               <PremiumIcon
                 icon={ArrowRight}
                 size="sm"
                 className="ml-2 transition-transform group-hover:translate-x-1 text-inherit"
               />
             </a>
-          </Button>
-
-          <Button
-            variant="ctaSecondary"
-            size="xl"
-            className="w-full sm:w-auto"
-          >
-            <a href="/contact">Contact Sales</a>
           </Button>
         </div>
       </div>

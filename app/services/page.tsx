@@ -4,8 +4,9 @@ import { Footer } from "@/components/footer";
 import { SectionWrapper } from "@/components/section-wrapper";
 import { SectionHeader } from "@/components/section-header";
 import { Button } from "@/components/ui/button";
+import { ServicePathway, type ServiceStep } from "@/components/service-pathway";
 import { Cloud, Wrench, ShieldCheck, ArrowRight, Workflow } from "lucide-react";
-import { PremiumIcon, PremiumIconBadge } from "@/components/premium-icon";
+import { PremiumIcon } from "@/components/premium-icon";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -23,30 +24,32 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  const offerings = [
+  const steps: ServiceStep[] = [
     {
       icon: Cloud,
       title: "Infrastructure Tailoring",
       description:
         "We deploy directly into your own cloud and integrate with your corporate systems and network controls.",
       bullets: [
-        "Deploy in AWS, Google Cloud, Azure, or on‑prem",
+        "Deploy in AWS, Google Cloud, Azure, or on-prem",
         "Integrations with LDAP, SCM, DNS, VPN, and SSO",
         "Data sovereignty and security boundaries by design",
       ],
-      gradient: "from-primary/10 via-transparent to-transparent",
+      pill: "Your cloud, your controls",
+      meta: ["AWS", "Google Cloud", "Azure", "On-prem"],
     },
     {
       icon: Wrench,
-      title: "DevSecOps On‑boarding and Training",
+      title: "DevSecOps On-boarding and Training",
       description:
         "We create DevSecOps golden paths and onboard your teams to align with ISO 27001 and SOC 2 development directives.",
       bullets: [
         "Golden paths, standards, and reusable templates",
         "Team enablement and secure delivery workflows",
-        "Audit‑ready practices embedded in daily work",
+        "Audit-ready practices embedded in daily work",
       ],
-      gradient: "from-primary/10 via-transparent to-transparent",
+      pill: "Golden paths",
+      meta: ["ISO 27001", "SOC 2"],
     },
     {
       icon: ShieldCheck,
@@ -54,11 +57,12 @@ export default function ServicesPage() {
       description:
         "We deliver an internal development platform tailored to your organization, automating operations and enabling developers to be autonomous without risks.",
       bullets: [
-        "Standardized self‑service deployments",
+        "Standardized self-service deployments",
         "Automated controls for secure supply chain",
         "Enterprise governance with developer speed",
       ],
-      gradient: "from-primary/10 via-transparent to-transparent",
+      pill: "Internal Platform",
+      meta: ["Developer autonomy", "Governed velocity"],
     },
   ];
 
@@ -67,7 +71,7 @@ export default function ServicesPage() {
       <Navbar />
 
       {/* Hero */}
-      <SectionWrapper background="gradient" className="pt-20 md:pt-24">
+      <SectionWrapper background="gradient" className="pt-20 md:pt-24 pb-12 md:pb-14">
         <SectionHeader
           badge="Professional Services"
           badgeIcon={Workflow}
@@ -100,51 +104,12 @@ export default function ServicesPage() {
       </SectionWrapper>
 
       {/* Offerings */}
-      <SectionWrapper background="default" className="pb-10 md:pt-6 md:pb-12">
-        <div className="grid gap-6 lg:grid-cols-3">
-          {offerings.map((o) => (
-            <div
-              key={o.title}
-              className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card/70 backdrop-blur-sm p-6 md:p-7 transition-all duration-300 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1"
-            >
-              <div
-                className={`absolute inset-0 bg-linear-to-br ${o.gradient} opacity-60`}
-              />
-              <div className="relative z-10 flex flex-col h-full">
-                <div className="mb-5">
-                  <PremiumIconBadge
-                    icon={o.icon}
-                    className="group-hover:border-primary/30 group-hover:bg-primary/10"
-                    iconClassName="group-hover:text-primary"
-                  />
-                </div>
-                <h2 className="text-xl md:text-2xl font-bold mb-3">
-                  {o.title}
-                </h2>
-                <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-5">
-                  {o.description}
-                </p>
+      <SectionWrapper background="default" className="pt-4 pb-12 md:pt-8 md:pb-20">
+        <ServicePathway steps={steps} />
 
-                <ul className="space-y-2 mt-auto">
-                  {o.bullets.map((b) => (
-                    <li
-                      key={b}
-                      className="flex items-start gap-2 text-sm text-foreground/80"
-                    >
-                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary/40 shrink-0" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-6 text-center text-muted-foreground">
+        <div className="mt-10 text-center text-muted-foreground">
           <p className="text-base md:text-lg">
-            Not sure what you need? Tell us your goals and constraints, we’ll
-            recommend the shortest path.
+            Not sure what you need? Tell us your goals and constraints, and we’ll recommend the shortest path.
           </p>
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button

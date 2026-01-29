@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 const TargetAudienceSection = dynamic(() => import('@/components/target-audience-section').then(mod => ({ default: mod.TargetAudienceSection })), {
   loading: () => <div className="min-h-[400px]" />,
 })
-const DemoVideoSection = dynamic(() => import('@/components/demo-video-section').then(mod => ({ default: mod.DemoVideoSection })), {
-  loading: () => <div className="min-h-[400px]" />,
-})
+// const DemoVideoSection = dynamic(() => import('@/components/demo-video-section').then(mod => ({ default: mod.DemoVideoSection })), {
+//   loading: () => <div className="min-h-[400px]" />,
+// })
 const VendorNeutralSection = dynamic(() => import('@/components/vendor-neutral-section').then(mod => ({ default: mod.VendorNeutralSection })), {
   loading: () => <div className="min-h-[400px]" />,
 })
@@ -42,7 +42,7 @@ export default function Home() {
         <HeroSection />
         <FeaturesOverviewSection />
         <TargetAudienceSection />
-        <DemoVideoSection />
+        {/* <DemoVideoSection /> */}
         <VendorNeutralSection />
         <StateOfArtSection />
         <ServicesTeaserSection />

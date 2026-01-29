@@ -79,7 +79,7 @@ export function Footer() {
               href="https://www.incibe.es/empresas-y-profesionales/catalogo-de-ciberseguridad"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-6"
+              className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6"
               aria-label="INCIBE - Catálogo de Empresas y Soluciones de Ciberseguridad"
             >
               <Image
@@ -87,7 +87,7 @@ export function Footer() {
                 alt="INCIBE - Empresa Registrada en el Catálogo de Ciberseguridad"
                 width={240}
                 height={240}
-                className="h-40 w-auto"
+                className="h-22 sm:h-24 md:h-30 w-auto"
                 loading="lazy"
               />
               <Image
@@ -95,7 +95,7 @@ export function Footer() {
                 alt="INCIBE - Instituto Nacional de Ciberseguridad"
                 width={300}
                 height={90}
-                className="h-40 w-auto"
+                className="h-22 sm:h-24 md:h-30 w-auto"
                 loading="lazy"
               />
             </a>

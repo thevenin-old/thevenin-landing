@@ -30,9 +30,9 @@ export function Navbar() {
     { href: '/about', label: 'About' },
     { href: '/benefits', label: 'Benefits' },
     { href: '/services', label: 'Services' },
+    { href: '/blog', label: 'Blog' },
     // { href: '/faq', label: 'FAQ' },
     { href: '/contact', label: 'Contact' },
-    { href: 'https://docs.thevenin.io/', label: 'Docs' },
   ]
 
   return (
@@ -104,32 +104,21 @@ export function Navbar() {
                 className="font-medium"
                 asChild
               >
-                <a href="https://apps.thevenin.io/signup">Try Thevenin Demo</a>
+                <a href="/contact">Contact Sales</a>
               </Button>
             </div>
 
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden relative p-2 rounded-lg hover:bg-primary/10 transition-colors"
+              className="lg:hidden relative p-2 rounded-lg hover:bg-primary/10 transition-colors z-50"
               aria-label="Toggle menu"
             >
-              <div className="relative w-6 h-6">
-                <PremiumIcon
-                  icon={Menu}
-                  size={24}
-                  className={`absolute inset-0 text-foreground transition-all duration-300 ${
-                    isOpen ? 'rotate-90 opacity-0' : 'rotate-0 opacity-100'
-                  }`}
-                />
-                <PremiumIcon
-                  icon={X}
-                  size={24}
-                  className={`absolute inset-0 text-foreground transition-all duration-300 ${
-                    isOpen ? 'rotate-0 opacity-100' : '-rotate-90 opacity-0'
-                  }`}
-                />
-              </div>
+              {isOpen ? (
+                <X className="w-6 h-6 text-foreground" />
+              ) : (
+                <Menu className="w-6 h-6 text-foreground" />
+              )}
             </button>
           </div>
         </div>
@@ -214,7 +203,7 @@ export function Navbar() {
                 onClick={() => setIsOpen(false)}
                 asChild
               >
-                <a href="https://apps.thevenin.io/signup">Try Thevenin Demo</a>
+                <a href="/contact">Contact Sales</a>
               </Button>
             </div>
           </div>
