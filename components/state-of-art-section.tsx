@@ -11,7 +11,7 @@ const technologies = [
     category: 'Reduced attack surface',
     items: [
       { name: 'Talos Linux', logo: '/states-art/talos.png' },
-      { name: 'Infisical', logo: '/states-art/infisical.png' },
+      { name: 'Infisical', logo: '/states-art/infisical-white.png' },
       { name: 'Ory', logo: '/states-art/ory.png' },
     ]
   },
@@ -92,7 +92,7 @@ export function StateOfArtSection() {
                   <div className="flex flex-col items-center justify-center space-y-3 p-4 md:p-6">
                     {/* Logo Container */}
                     <motion.div
-                      className="relative w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 flex items-center justify-center"
+                      className="relative w-20 h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 flex items-center justify-center"
                       animate={{
                         scale: hoveredTech === tech.name ? 1.1 : 1,
                       }}
@@ -110,9 +110,10 @@ export function StateOfArtSection() {
                       <Image
                         src={tech.logo}
                         alt={tech.name}
-                        width={96}
-                        height={96}
-                        className="object-contain w-full h-full relative z-10 transition-transform duration-300"
+                        width={112}
+                        height={112}
+                        className="object-contain !w-full !h-full relative z-10 transition-transform duration-300"
+                        style={{ maxWidth: '100%', maxHeight: '100%' }}
                       />
                     </motion.div>
 
