@@ -273,18 +273,13 @@ export default function BenefitsPage() {
             
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button variant="cta" size="lg" asChild>
-                <a href="https://apps.thevenin.io/login">
-                  Try Thevenin Demo
+                <a href="/contact">
+                  Contact Sales
                   <PremiumIcon
                     icon={ArrowRight}
                     size="xs"
                     className="ml-2 transition-transform group-hover:translate-x-1 text-inherit"
                   />
-                </a>
-              </Button>
-              <Button variant="ctaSecondary" size="lg" asChild>
-                <a href="https://docs.thevenin.io" target="_blank" rel="noopener noreferrer">
-                  Read Documentation
                 </a>
               </Button>
             </div>
