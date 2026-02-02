@@ -1,11 +1,18 @@
 import { Footer } from '@/components/footer'
 import { Navbar } from '@/components/navbar'
 import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { PremiumIcon, PremiumIconBadge } from '@/components/premium-icon'
 import {
   ArrowRight,
   Boxes,
   Check,
+  ChevronDown,
   Cloud,
   DollarSign,
   Fingerprint,
@@ -155,8 +162,8 @@ export default function BenefitsPage() {
 
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button variant="cta" size="lg" asChild>
-                <a href="https://apps.thevenin.io/login">
-                  Start Building
+                <a href="/contact">
+                  Contact Sales
                   <PremiumIcon
                     icon={ArrowRight}
                     size="xs"
@@ -164,11 +171,26 @@ export default function BenefitsPage() {
                   />
                 </a>
               </Button>
-              <Button variant="ctaSecondary" size="lg" asChild>
-                <a href="/contact">
-                  Contact Sales
-                </a>
-              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ctaSecondary" size="lg" className="w-full sm:w-auto">
+                    Book Assessment
+                    <PremiumIcon icon={ChevronDown} size="xs" className="ml-2 text-inherit" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="center" className="w-48">
+                  <DropdownMenuItem asChild>
+                    <a href="https://calendar.app.google/unz6Tsp6C1RmkfWEA" target="_blank" rel="noopener noreferrer" className="cursor-pointer">
+                      Product Compliance
+                    </a>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <a href="https://calendar.app.google/TXVBHXEF53mZ7YZB7" target="_blank" rel="noopener noreferrer" className="cursor-pointer">
+                      DevSecOps
+                    </a>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
         </div>
