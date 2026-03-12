@@ -1,5 +1,9 @@
 'use client'
 
+// NOTE: Video files are excluded from Git due to size limits.
+// Host thevenin-demo.mp4 on a CDN or video platform (Vimeo, YouTube, S3, etc.)
+// and update the video src URL below.
+
 import { Play, Pause, Volume2, VolumeX, Maximize } from 'lucide-react'
 import { useState, useRef } from 'react'
 import Image from 'next/image'

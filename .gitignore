@@ -48,6 +48,11 @@ logs
 # Runtime data
 pids
 *.pid
+
+# Large media files (host externally)
+public/videos/*.mp4
+public/videos/*.webm
+public/videos/*.mov
 *.seed
 *.pid.lock
 
