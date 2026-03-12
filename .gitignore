@@ -51,6 +51,15 @@ pids
 *.seed
 *.pid.lock
 
+# Large media files (host externally)
+public/videos/*.mp4
+public/videos/*.webm
+public/videos/*.mov
+
+# Git backups
+.git-backup/
+.git-reinit-backup/
+
 # Coverage directory used by tools like istanbul
 coverage/
 *.lcov
